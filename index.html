@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Слайдер</title>
+
+<style>
+  body {
+  margin: 0;
+  height: 100vh;
+  background: #111; /* фон */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slider-container {
+  width: 80vw; /* Увеличиваем ширину контейнера, например, до 80% ширины видимой части окна */
+  height: 80vh; /* Увеличиваем высоту контейнера, например, до 80% высоты видимой части окна */
+  background: black; /* фон под фото */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  overflow: hidden; /* Если все же изображение будет вылезать, оно будет обрезано по контейнеру */
+}
+
+#slider {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: opacity 0.8s ease-in-out; /* Увеличил до 0.8s и добавил ease-in-out для более естественного эффекта */
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="slider-container">
+  <img id="slider">
+</div>
+
+<!-- просто добавляешь сюда картинки -->
+<img class="slide hidden" src="img/Aidar.PNG">
+<img class="slide hidden" src="img/Aldiyar.PNG">
+<img class="slide hidden" src="img/Alex.PNG">
+<img class="slide hidden" src="img/Alexey.PNG">
+<img class="slide hidden" src="img/Ali.PNG">
+<img class="slide hidden" src="img/Aman.PNG">
+<img class="slide hidden" src="img/Andrey.PNG">
+<img class="slide hidden" src="img/Anuar.PNG">
+<img class="slide hidden" src="img/Arsen.PNG">
+<img class="slide hidden" src="img/Asanali.jpg">
+<img class="slide hidden" src="img/Asyl.jpg">
+<img class="slide hidden" src="img/Aza.PNG">
+<img class="slide hidden" src="img/Daniyar.PNG">
+<img class="slide hidden" src="img/DaniyarO.PNG">
+<img class="slide hidden" src="img/Danya.PNG">
+<img class="slide hidden" src="img/Darhan.PNG">
+<img class="slide hidden" src="img/Dauren.PNG">
+<img class="slide hidden" src="img/Dilshat.PNG">
+<img class="slide hidden" src="img/Elnar.PNG">
+<img class="slide hidden" src="img/Elnur.PNG">
+<img class="slide hidden" src="img/Eradilet.PNG">
+<img class="slide hidden" src="img/Erbolat.PNG">
+<img class="slide hidden" src="img/Georg.PNG">
+<img class="slide hidden" src="img/Grig.jpg">
+<img class="slide hidden" src="img/Ivan.PNG">
+<img class="slide hidden" src="img/Madi.jpg">
+<img class="slide hidden" src="img/Mahambet.PNG">
+<img class="slide hidden" src="img/Misha.PNG">
+<img class="slide hidden" src="img/Nikita.jpg">
+<img class="slide hidden" src="img/Nikolai.PNG">
+<img class="slide hidden" src="img/Nurs.jpg">
+<img class="slide hidden" src="img/Nurzh.jpg">
+<img class="slide hidden" src="img/Nurzhan.PNG">
+<img class="slide hidden" src="img/Pak.PNG">
+<img class="slide hidden" src="img/Rahat.jpg">
+<img class="slide hidden" src="img/Raim.PNG">
+<img class="slide hidden" src="img/Rashid.PNG">
+<img class="slide hidden" src="img/Roma.PNG">
+<img class="slide hidden" src="img/Roman.PNG">
+<img class="slide hidden" src="img/Ruslan.PNG">
+<img class="slide hidden" src="img/Semen.PNG">
+<img class="slide hidden" src="img/Slava.PNG">
+<img class="slide hidden" src="img/Temir.PNG">
+<img class="slide hidden" src="img/Tima.PNG">
+<img class="slide hidden" src="img/Vitya.PNG">
+<img class="slide hidden" src="img/Vlad.PNG">
+<img class="slide hidden" src="img/Yesey.PNG">
+<img class="slide hidden" src="img/Zhasulan.PNG">
+<img class="slide hidden" src="img/Zhenya.jpg">
+
+<script>
+const slides = document.querySelectorAll(".slide");
+const images = Array.from(slides).map(img => img.src);
+
+let index = 0;
+const imgEl = document.getElementById("slider");
+
+// Устанавливаем первое изображение сразу
+imgEl.src = images[0];
+
+// Увеличиваем интервал для показа каждого слайда
+const slideInterval = 5000; // Например, 5 секунд на каждый слайд
+const transitionDuration = 800; // Длительность перехода (0.8 секунды)
+
+// Устанавливаем длительность перехода в CSS тоже, на случай, если она не была там задана
+imgEl.style.transition = `opacity ${transitionDuration / 1000}s ease-in-out`;
+
+
+setInterval(() => {
+  // 1. Начинаем скрывать текущее изображение
+  imgEl.style.opacity = 0;
+
+  // 2. Через время, равное длительности перехода, меняем src и показываем новое изображение
+  setTimeout(() => {
+    index = (index + 1) % images.length;
+    imgEl.src = images[index];
+    imgEl.style.opacity = 1; // Показываем новое изображение
+  }, transitionDuration); // Задержка должна соответствовать длительности перехода
+  // Это гарантирует, что изображение поменяется, когда текущее уже полностью скрыто
+  // и начнет проявляться новое.
+
+}, slideInterval); // Общий интервал между началом каждого слайда
+</script>
+
+</body>
+</html>
